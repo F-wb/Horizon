@@ -1,0 +1,268 @@
+{
+  "ai": {
+    "models": [
+      {
+        "provider": "openai",
+        "model": "${AMD_MODEL}",
+        "base_url": "${AMD_BASE_URL}",
+        "api_key_env": "AMD_API_KEY"
+      },
+      {
+        "provider": "openai",
+        "model": "${OPENAI_MODEL}",
+        "base_url": "${OPENAI_BASE_URL}",
+        "api_key_env": "OPENAI_API_KEY"
+      }
+    ],
+    "languages": [
+      "zh"
+    ],
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "analysis_concurrency": 3,
+    "enrichment_concurrency": 2
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "tech-news",
+    "profile_settings": {
+      "ai-news": {
+        "threshold": 2.0,
+        "topic_dedup": true
+      },
+      "tech-news": {
+        "threshold": 2.0,
+        "topic_dedup": true
+      },
+      "finance-news": {
+        "threshold": 3.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "digest": {
+    "max_items": 40,
+    "category_groups": {
+      "ai": {
+        "name": "AI 资讯",
+        "limit": 20,
+        "categories": [
+          "ai"
+        ]
+      },
+      "tech": {
+        "name": "科技",
+        "limit": 10,
+        "categories": [
+          "technology",
+          "engineering"
+        ]
+      },
+      "finance": {
+        "name": "金融",
+        "limit": 10,
+        "categories": [
+          "finance"
+        ]
+      }
+    },
+    "group_by": "category",
+    "default_group": "other",
+    "default_group_limit": 1,
+    "profile_order": [
+      "ai-news",
+      "tech-news",
+      "finance-news"
+    ]
+  },
+  "sources": {
+    "github": [],
+    "hackernews": {
+      "enabled": false
+    },
+    "reddit": {
+      "enabled": false
+    },
+    "telegram": {
+      "enabled": false
+    },
+    "rss": [
+      {
+        "name": "量子位",
+        "url": "https://qbitai.com/feed",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "智东西",
+        "url": "https://www.zhidx.com/rss",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "The Decoder",
+        "url": "https://the-decoder.com/feed/",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "Analytics India Magazine",
+        "url": "https://analyticsindiamag.com/feed/",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "Unite.AI",
+        "url": "https://www.unite.ai/feed/",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "The Verge AI",
+        "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/feed/",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "vLLM Blog",
+        "url": "https://vllm.ai/blog/rss.xml",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "NVIDIA CUDA",
+        "url": "https://developer.nvidia.com/blog/tag/cuda/feed/",
+        "category": "ai",
+        "enabled": true,
+        "profile": "ai-news"
+      },
+      {
+        "name": "InfoQ 中文",
+        "url": "https://www.infoq.cn/feed",
+        "category": "technology",
+        "enabled": true,
+        "profile": "tech-news"
+      },
+      {
+        "name": "爱范儿",
+        "url": "https://www.ifanr.com/feed",
+        "category": "technology",
+        "enabled": true,
+        "profile": "tech-news"
+      },
+      {
+        "name": "少数派",
+        "url": "https://sspai.com/feed",
+        "category": "technology",
+        "enabled": true,
+        "profile": "tech-news"
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/feed/",
+        "category": "technology",
+        "enabled": true,
+        "profile": "tech-news"
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/rss/index.xml",
+        "category": "technology",
+        "enabled": true,
+        "profile": "tech-news"
+      },
+      {
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/index",
+        "category": "technology",
+        "enabled": true,
+        "profile": "tech-news"
+      },
+      {
+        "name": "GitHub Blog",
+        "url": "https://github.blog/feed/",
+        "category": "engineering",
+        "enabled": true,
+        "profile": "tech-news"
+      },
+      {
+        "name": "华尔街见闻",
+        "url": "https://dedicated.wallstreetcn.com/rss.xml",
+        "category": "finance",
+        "enabled": true,
+        "profile": "finance-news"
+      },
+      {
+        "name": "MarketWatch",
+        "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "category": "finance",
+        "enabled": true,
+        "profile": "finance-news"
+      }
+    ]
+  },
+  "webhook": {
+    "enabled": true,
+    "platform": "dingtalk",
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "delivery": "summary",
+    "languages": [
+      "zh"
+    ],
+    "request_body": {
+      "msgtype": "markdown",
+      "markdown": {
+        "title": "Horizon 日报 #{date}",
+        "text": "## Horizon 日报 #{date}\n\n#{summary}"
+      }
+    }
+  },
+  "wechat": {
+    "enabled": false,
+    "languages": [
+      "zh"
+    ],
+    "chunk_size": 4000
+  },
+  "email": {
+    "enabled": false,
+    "smtp_server": "${SMTP_SERVER}",
+    "smtp_port": 465,
+    "imap_enabled": false,
+    "imap_server": "",
+    "email_address": "${EMAIL_ADDRESS}",
+    "password_env": "EMAIL_PASSWORD",
+    "sender_name": "Horizon 日报"
+  }
+}

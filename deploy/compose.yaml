@@ -1,0 +1,41 @@
+name: horizon
+services:
+  horizon:
+    image: horizon-local:ac561fe
+    pull_policy: never
+    build:
+      context: ./source
+      dockerfile: ../Dockerfile
+    container_name: horizon
+    user: "10001:10001"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 1.0
+    mem_limit: 768m
+    pids_limit: 128
+    environment:
+      TZ: Asia/Shanghai
+      HORIZON_DAILY_TIME: "08:00"
+      HORIZON_WEB_SEARCH_TIMEOUT: "10"
+      PYTHONPATH: /app
+    volumes:
+      - ./conf:/app/conf:ro
+      - ./conf/.env:/app/.env:ro
+      - ./custom:/app/custom:ro
+      - ./profiles:/app/profiles:ro
+      - ./daily.py:/app/daily.py:ro
+      - ./data:/app/data
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m,mode=1777
+      - /app/docs:rw,nosuid,nodev,size=16m,uid=10001,gid=10001,mode=0700
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
